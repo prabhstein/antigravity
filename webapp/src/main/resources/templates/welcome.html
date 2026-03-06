@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - WebApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .welcome-container {
+            max-width: 600px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .header h2 {
+            margin-bottom: 0;
+            color: var(--primary-color);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+            padding: 0.5rem 1rem;
+            width: auto;
+        }
+        .btn-outline:hover {
+            background-color: #FEF2F2;
+        }
+        .content {
+            text-align: left;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container welcome-container">
+        <div class="header">
+            <h2>Dashboard</h2>
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="btn btn-outline">Logout</button>
+            </form>
+        </div>
+        
+        <div class="content">
+            <h1>Hello, <span th:text="${username}" style="color: var(--primary-color);">User</span>!</h1>
+            <p>Welcome to our secure web application built with Spring Boot, MongoDB, and OAuth2.</p>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background-color: #F9FAFB; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                <h3 style="margin-top: 0; font-size: 1.125rem;">Your Session Details</h3>
+                <p style="margin-bottom: 0; color: var(--text-muted);">You are currently authenticated as <strong><span th:text="${username}"></span></strong>.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
